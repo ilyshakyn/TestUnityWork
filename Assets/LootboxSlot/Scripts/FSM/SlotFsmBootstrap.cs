@@ -9,10 +9,6 @@ using UnityEngine;
 
 namespace LootboxSlot.SlotFSM
 {
-    /// <summary>
-    /// Composition Root for the slot feature.
-    /// Runs before all other MonoBehaviours to guarantee FSM and Model are ready.
-    /// </summary>
     [DefaultExecutionOrder(-100)]
     public sealed class SlotFsmBootstrap : MonoBehaviourExt
     {
@@ -47,7 +43,6 @@ namespace LootboxSlot.SlotFSM
         [OnStart]
         private void StartFsm()
         {
-            // View cannot depend on SlotStateConfig directly — inject only what it needs
             _reelView?.SetAccelDuration(_stateConfig.AccelDuration);
             Settings.Fsm.Start(StateNames.Idle);
         }

@@ -1,14 +1,7 @@
 using System.Diagnostics;
-using UnityEngine;
 
 namespace LootboxSlot.Domain
 {
-    /// <summary>
-    /// Compile-time conditional logging for the LootboxSlot feature.
-    ///
-    /// [Conditional] strips call sites at compile time when neither symbol is
-    /// defined — no runtime overhead, no scattered #if blocks throughout the codebase.
-    /// </summary>
     internal static class SlotDebug
     {
         [Conditional("UNITY_EDITOR")]

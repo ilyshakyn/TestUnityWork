@@ -1,9 +1,5 @@
 namespace LootboxSlot.SlotFSM
 {
-    /// <summary>
-    /// Internal FSM state name constants.
-    /// Known ONLY inside the FSM layer — no other layer references these strings.
-    /// </summary>
     internal static class StateNames
     {
         internal const string Idle           = "Slot.Idle";

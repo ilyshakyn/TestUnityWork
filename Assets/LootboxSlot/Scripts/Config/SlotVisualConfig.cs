@@ -2,10 +2,6 @@ using UnityEngine;
 
 namespace LootboxSlot.Config
 {
-    /// <summary>
-    /// Visual / layout parameters for the slot reel.
-    /// Create via: Assets > Create > LootboxSlot > Slot Visual Config
-    /// </summary>
     [CreateAssetMenu(menuName = "LootboxSlot/Slot Visual Config", fileName = "SlotVisualConfig")]
     public sealed class SlotVisualConfig : ScriptableObject
     {
@@ -26,22 +22,17 @@ namespace LootboxSlot.Config
         [Tooltip("Sprite pool used to fill reel items. Will be shuffled randomly.")]
         [SerializeField] private Sprite[] _icons = System.Array.Empty<Sprite>();
 
-        // Public read-only surface
         public float ItemHeight      => _itemHeight;
         public float ItemSpacing     => _itemSpacing;
         public int   VisibleItemCount => _visibleItemCount;
         public int   BufferItemCount  => _bufferItemCount;
 
-        /// <summary>Total step between item centers in pixels.</summary>
         public float ItemStep => _itemHeight + _itemSpacing;
 
-        /// <summary>Total number of items in the pool (visible + buffer on each side).</summary>
         public int TotalItemCount => _visibleItemCount + _bufferItemCount * 2;
 
-        /// <summary>Read-only view of the icon sprites array.</summary>
         public System.ReadOnlySpan<Sprite> Icons => _icons;
 
-        /// <summary>Returns a random sprite from the icons pool.</summary>
         public Sprite GetRandomIcon() =>
             _icons is { Length: > 0 } ? _icons[Random.Range(0, _icons.Length)] : null;
 

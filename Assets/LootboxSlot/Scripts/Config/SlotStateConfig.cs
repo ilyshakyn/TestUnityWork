@@ -2,10 +2,6 @@ using UnityEngine;
 
 namespace LootboxSlot.Config
 {
-    /// <summary>
-    /// FSM timing and spin behaviour parameters.
-    /// Create via: Assets > Create > LootboxSlot > Slot State Config
-    /// </summary>
     [CreateAssetMenu(menuName = "LootboxSlot/Slot State Config", fileName = "SlotStateConfig")]
     public sealed class SlotStateConfig : ScriptableObject
     {
@@ -30,7 +26,6 @@ namespace LootboxSlot.Config
         [Tooltip("Duration of the final align/snap tween in seconds")]
         [SerializeField, Range(0.05f, 1f)] private float _alignDuration = 0.25f;
 
-        // Public read-only surface
         public float MaxSpeed       => _maxSpeed;
         public float AccelDuration  => _accelDuration;
         public float StopUnlockDelay => _stopUnlockDelay;

@@ -3,11 +3,6 @@ using UnityEngine.UI;
 
 namespace LootboxSlot.View
 {
-    /// <summary>
-    /// Single visual item inside the slot reel.
-    /// Owns its RectTransform position and displayed sprite.
-    /// Knows nothing about FSM, Model or scroll logic.
-    /// </summary>
     [RequireComponent(typeof(Image))]
     public sealed class SlotItemView : MonoBehaviour
     {
@@ -16,7 +11,6 @@ namespace LootboxSlot.View
 
         public RectTransform RectTransform => _rectTransform;
 
-        /// <summary>Current local Y position of this item.</summary>
         public float LocalY
         {
             get => _rectTransform.anchoredPosition.y;
@@ -34,7 +28,6 @@ namespace LootboxSlot.View
             _rectTransform = GetComponent<RectTransform>();
         }
 
-        /// <summary>Swap the displayed sprite (called on recycle).</summary>
         public void SetSprite(Sprite sprite)
         {
             _image.sprite = sprite;

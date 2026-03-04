@@ -5,11 +5,6 @@ using UnityEngine;
 
 namespace LootboxSlot.View
 {
-    /// <summary>
-    /// Controls particle effects for the slot.
-    /// Listens to View signals and plays the appropriate ParticleSystem.
-    /// Completely decoupled from FSM and game logic.
-    /// </summary>
     public sealed class SlotFxController : MonoBehaviourExtBind
     {
         [Header("Particle Systems")]
@@ -19,15 +14,11 @@ namespace LootboxSlot.View
         [Tooltip("Optional: played on a big win result")]
         [SerializeField] private ParticleSystem _winFx;
 
-        // ── Signal bindings ───────────────────────────────────────────────────
-
         [Bind(SlotSignals.ViewPlayStopFx)]
         private void OnPlayStopFx() => PlaySafe(_stopFx);
 
         [Bind(SlotSignals.ViewPlayWinFx)]
         private void OnPlayWinFx() => PlaySafe(_winFx);
-
-        // ── Helpers ───────────────────────────────────────────────────────────
 
         private static void PlaySafe(ParticleSystem ps)
         {

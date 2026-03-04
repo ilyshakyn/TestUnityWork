@@ -6,8 +6,6 @@ using UnityEngine;
 
 namespace LootboxSlot.SlotFSM.States
 {
-    // [One]/[Loop] require compile-time float literals, so StopUnlockDelay from config
-    // cannot be passed directly. We poll at 0.1s and compare realtimeSinceStartup instead.
     [State(StateNames.SpinningLocked)]
     public sealed class SpinningLockedState : SlotFsmStateBase
     {

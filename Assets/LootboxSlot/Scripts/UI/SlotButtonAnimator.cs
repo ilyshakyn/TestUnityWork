@@ -1,24 +1,13 @@
 using AxGrid.Base;
-using LootboxSlot.Domain;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace LootboxSlot.UI
 {
-    /// <summary>
-    /// Optional visual feedback for slot buttons.
-    /// Adds a scale-punch animation on click and a disabled-tint when not interactable.
-    ///
-    /// UIButtonDataBind already handles:
-    ///   - Sending Settings.Fsm.Invoke("OnBtn", buttonName) on click
-    ///   - Reading Model["Btn{Name}Enable"] for interactable state
-    ///
-    /// This component only adds polish — it is not required for logic to work.
-    /// </summary>
     [RequireComponent(typeof(Button))]
     public sealed class SlotButtonAnimator : MonoBehaviourExtBind
     {
-        [SerializeField] private string     _buttonModelKey;  // e.g. "BtnStartEnable"
+        [SerializeField] private string     _buttonModelKey;
         [SerializeField] private Vector3    _punchScale    = new Vector3(0.1f, 0.1f, 0f);
         [SerializeField] private float      _punchDuration = 0.12f;
 
@@ -50,7 +39,6 @@ namespace LootboxSlot.UI
         {
             var half = _punchDuration * 0.5f;
 
-            // Scale up
             var t = 0f;
             while (t < half)
             {
@@ -60,7 +48,6 @@ namespace LootboxSlot.UI
                 yield return null;
             }
 
-            // Scale back
             t = 0f;
             while (t < half)
             {

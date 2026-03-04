@@ -192,8 +192,6 @@ namespace LootboxSlot.View
             return topY;
         }
 
-        // FindNearestToCenter guarantees |LocalY| <= step/2, so we negate directly.
-        // SnapExact removes any floating-point residual after the tween.
         private float ComputeSnapOffset() => -FindNearestToCenter().LocalY;
 
         private void SnapExact()
